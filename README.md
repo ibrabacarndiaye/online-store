@@ -1,76 +1,78 @@
 # Online Store
 
-Application e-commerce front-end développée avec **React** : authentification, catalogue de produits, recherche, filtres, tri et panier persistant.
+**English** · [Français](README.fr.md)
 
-> Projet réalisé dans le cadre de ma recherche de stage. Il met en pratique une architecture React moderne, l'authentification Firebase, la consommation d'API et la gestion d'état avec les hooks.
+A front-end e-commerce application built with **React**: authentication, product catalog, search, filters, sorting and a persistent cart.
 
-## Démo locale
+> Project built as part of my internship search. It demonstrates a modern React architecture, Firebase authentication, API consumption and state management with hooks.
 
-L'application se lance en local avec son API panier (`json-server`). Voir la section **Installation** ci-dessous.
+## Local demo
 
-## Fonctionnalités
+The app runs locally with its cart API (`json-server`). See the **Installation** section below.
 
-- Inscription / connexion / déconnexion via **Firebase Authentication**
-- Routes protégées (`PrivateRoute`) : seules les pages authentifiées sont accessibles
-- Catalogue de produits (API [Fake Store API](https://fakestoreapi.com))
-- Recherche par nom de produit
-- Filtrage par catégorie
-- Tri par prix (croissant / décroissant)
-- Vue des produits en grille ou en carrousel
-- Fiche produit détaillée (note, description, quantité)
-- Panier persistant par utilisateur : ajout, mise à jour de la quantité, suppression
-- Calcul automatique du total
-- Interface responsive avec **SCSS**
+## Features
 
-## Captures d'écran
+- Sign up / sign in / sign out via **Firebase Authentication**
+- Protected routes (`PrivateRoute`): only authenticated pages are accessible
+- Product catalog ([Fake Store API](https://fakestoreapi.com))
+- Search by product name
+- Filter by category
+- Sort by price (low to high / high to low)
+- Grid or carousel product views
+- Detailed product page (rating, description, quantity)
+- Per-user persistent cart: add, update quantity, remove
+- Automatic total calculation
+- Responsive UI built with **SCSS**
 
-| Connexion | Catalogue | Panier |
-|-----------|-----------|--------|
-| ![Connexion](screenshots/login.png) | ![Catalogue](screenshots/products.png) | ![Panier](screenshots/cart.png) |
+## Screenshots
 
-## Stack technique
+| Login | Catalog | Cart |
+|-------|---------|------|
+| ![Login](screenshots/login.png) | ![Catalog](screenshots/products.png) | ![Cart](screenshots/cart.png) |
 
-| Catégorie | Technologies |
-|-----------|--------------|
+## Tech stack
+
+| Category | Technologies |
+|----------|--------------|
 | Front-end | React 18, React Router 5, Bootstrap |
-| Style | SCSS / Sass, icônes Lucide |
-| Authentification | Firebase Auth |
-| Requêtes HTTP | Axios |
-| Back-end de démo | json-server |
-| Outillage | Create React App, ESLint |
+| Styling | SCSS / Sass, Lucide icons |
+| Authentication | Firebase Auth |
+| HTTP requests | Axios |
+| Demo backend | json-server |
+| Tooling | Create React App, ESLint |
 
 ## Architecture
 
 ```
 src/
-├── components/     # Composants réutilisables (Navigation, ProductCard, PrivateRoute...)
-├── pages/          # Pages de l'application (Login, Register, AllProducts, Cart...)
-├── database/       # Base de données de démonstration (json-server)
-├── styles/         # Feuilles de style SCSS
-├── api.js          # Instance Axios centralisée
+├── components/     # Reusable components (Navigation, ProductCard, PrivateRoute...)
+├── pages/          # Application pages (Login, Register, AllProducts, Cart...)
+├── database/       # Demo database (json-server)
+├── styles/         # SCSS stylesheets
+├── api.js          # Centralized Axios instance
 ├── firebaseConfig.js
-├── App.js          # Définition des routes
-└── index.js        # Point d'entrée
+├── App.js          # Route definitions
+└── index.js        # Entry point
 ```
 
 ## Installation
 
-### 1. Cloner le projet
+### 1. Clone the project
 
 ```bash
-git clone <votre-repo-url>
-cd store
+git clone https://github.com/ibrabacarndiaye/online-store.git
+cd online-store
 ```
 
-### 2. Installer les dépendances
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-### 3. (Optionnel) Configurer vos propres identifiants Firebase
+### 3. (Optional) Configure your own Firebase credentials
 
-Le projet inclut une configuration Firebase de démonstration : il fonctionne donc **sans configuration supplémentaire**. Pour utiliser votre propre projet Firebase, copiez `.env.example` en `.env` et renseignez vos identifiants (ils surchargent la configuration par défaut) :
+The project ships with a demo Firebase configuration, so it works **without any extra configuration**. To use your own Firebase project, copy `.env.example` to `.env` and fill in your credentials (they override the default configuration):
 
 ```bash
 cp .env.example .env
@@ -86,62 +88,62 @@ REACT_APP_FIREBASE_APP_ID=...
 REACT_APP_API_URL=http://localhost:3001
 ```
 
-### 4. Lancer le backend de démonstration (panier)
+### 4. Start the demo backend (cart)
 
 ```bash
 npm run server
 ```
 
-### 5. Lancer l'application
+### 5. Start the application
 
 ```bash
 npm start
 ```
 
-L'application est disponible sur [http://localhost:3000](http://localhost:3000).
+The app is available at [http://localhost:3000](http://localhost:3000).
 
-## Scripts disponibles
+## Available scripts
 
-| Commande | Description |
-|----------|-------------|
-| `npm start` | Lance l'application en mode développement |
-| `npm run server` | Lance l'API panier (json-server sur le port 3001) |
-| `npm run build` | Génère la version de production |
-| `npm test` | Lance les tests |
-| `npm run eject` | Éjecte la configuration CRA (irréversible) |
+| Command | Description |
+|---------|-------------|
+| `npm start` | Start the app in development mode |
+| `npm run server` | Start the cart API (json-server on port 3001) |
+| `npm run build` | Build the production version |
+| `npm test` | Run the tests |
+| `npm run eject` | Eject the CRA configuration (irreversible) |
 
-## Notes techniques
+## Technical notes
 
-- **`json-server` est un back-end de démonstration** : il tourne en local sur le port 3001 et sert à simuler l'API du panier.
-- La configuration Firebase par défaut est incluse dans `src/firebaseConfig.js` (projet de démonstration) pour que le repo soit exécutable après un simple `clone` + `npm install`. Elle peut être surchargée via `.env`. La clé API web Firebase n'est pas un secret, mais il est recommandé de **restreindre la clé** dans la console Firebase (domaines autorisés, API).
-- Le fichier `src/database/db.json` sert uniquement au `json-server` local.
+- **`json-server` is a demo backend**: it runs locally on port 3001 and simulates the cart API.
+- The default Firebase configuration is included in `src/firebaseConfig.js` (demo project) so the repo runs after a simple `clone` + `npm install`. It can be overridden via `.env`. The Firebase web API key is not a secret, but it is recommended to **restrict the key** in the Firebase console (authorized domains, APIs).
+- `src/database/db.json` is only used by the local `json-server`.
 
 ## Tests
 
-Les tests utilisent **Jest** et **React Testing Library** :
+Tests use **Jest** and **React Testing Library**:
 
 ```bash
 npm test
 ```
 
-Couverture actuelle :
+Current coverage:
 
-- rendu du formulaire de connexion, appel à Firebase et gestion des erreurs (`Login`)
-- protection des routes avec/sans utilisateur (`PrivateRoute`)
-- affichage d'un produit et navigation vers sa page détail (`ProductCard`)
-- chargement des produits et filtrage par recherche (`AllProducts`)
+- login form rendering, Firebase call and error handling (`Login`)
+- route protection with/without a user (`PrivateRoute`)
+- product display and navigation to its detail page (`ProductCard`)
+- product loading and search filtering (`AllProducts`)
 
-## Pistes d'amélioration
+## Possible improvements
 
-- Migrer le panier vers Firestore (persistance réelle)
-- Étendre la couverture de tests (panier, catégories, tri)
-- Mettre en place le paiement (Stripe)
-- Ajouter un back-office d'administration
+- Migrate the cart to Firestore (real persistence)
+- Extend test coverage (cart, categories, sorting)
+- Add payments (Stripe)
+- Add an admin back office
 
-## Licence
+## License
 
-Distribué sous licence **MIT** — voir le fichier [LICENSE](LICENSE).
+Distributed under the **MIT** license — see the [LICENSE](LICENSE) file.
 
-## Auteur
+## Author
 
-**Ibrahima Ndiaye** — projet de portfolio pour candidature en stage.
+**Ibrahima Ndiaye** — portfolio project for an internship application.
