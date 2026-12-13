@@ -1,0 +1,40 @@
+{
+  "cart": [
+    {
+      "id": 2,
+      "productId": 2,
+      "emailUser": "store@gmail.com",
+      "title": "Mens Casual Premium Slim Fit T-Shirts ",
+      "price": 22.3,
+      "image": "https://fakestoreapi.com/img/71-3HjGNDUL._AC_SY879._SX._UX._SY._UY_t.png",
+      "quantity": 2
+    },
+    {
+      "id": 5,
+      "productId": 5,
+      "emailUser": "store1@gmail.com",
+      "title": "John Hardy Women's Legends Naga Gold & Silver Dragon Station Chain Bracelet",
+      "price": 695,
+      "image": "https://fakestoreapi.com/img/71pWzhdJNwL._AC_UL640_QL65_ML3_t.png",
+      "quantity": 4
+    },
+    {
+      "id": 3,
+      "productId": 3,
+      "emailUser": "store@gmail.com",
+      "title": "Mens Cotton Jacket",
+      "price": 55.99,
+      "image": "https://fakestoreapi.com/img/71li-ujtlUL._AC_UX679_t.png",
+      "quantity": 2
+    },
+    {
+      "productId": 7,
+      "emailUser": "test@gmail.com",
+      "title": "White Gold Plated Princess",
+      "price": 9.99,
+      "image": "https://fakestoreapi.com/img/71YAIFU48IL._AC_UL640_QL65_ML3_t.png",
+      "quantity": 2,
+      "id": 6
+    }
+  ]
+}
