@@ -22,6 +22,12 @@ L'application se lance en local avec son API panier (`json-server`). Voir la sec
 - Calcul automatique du total
 - Interface responsive avec **SCSS**
 
+## Captures d'écran
+
+| Connexion | Catalogue | Panier |
+|-----------|-----------|--------|
+| ![Connexion](screenshots/login.png) | ![Catalogue](screenshots/products.png) | ![Panier](screenshots/cart.png) |
+
 ## Stack technique
 
 | Catégorie | Technologies |
@@ -131,6 +137,10 @@ Couverture actuelle :
 - Étendre la couverture de tests (panier, catégories, tri)
 - Mettre en place le paiement (Stripe)
 - Ajouter un back-office d'administration
+
+## Licence
+
+Distribué sous licence **MIT** — voir le fichier [LICENSE](LICENSE).
 
 ## Auteur
 
