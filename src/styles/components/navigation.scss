@@ -1,0 +1,237 @@
+.logo-navigation {
+    width: 200px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.store-header {
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid #e8ebf0;
+    box-shadow: 0 4px 18px rgba(16, 37, 68, 0.05);
+    position: relative;
+    z-index: 10;
+}
+
+.store-header__inner {
+    width: min(1200px, calc(100% - 48px));
+    min-height: 85px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+/* ========================= */
+/* LOGO */
+/* ========================= */
+
+.store-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+
+    color: #102544;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: transform 0.2s ease;
+
+    &:hover {
+        transform: translateY(-1px);
+    }
+}
+
+.store-brand__mark {
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 13px;
+    background: linear-gradient(135deg, #ff9a42, #ed6b26);
+
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 800;
+
+    box-shadow: 0 5px 12px rgba(237, 107, 38, 0.2);
+}
+
+.store-brand__accent {
+    color: #ed6b26;
+}
+
+/* ========================= */
+/* NAVIGATION */
+/* ========================= */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    a {
+        padding: 11px 18px;
+        border-radius: 10px;
+
+        color: #64748b;
+        font-size: 0.92rem;
+        font-weight: 600;
+
+        text-decoration: none;
+
+        transition: all 0.2s ease;
+
+        &:hover {
+            color: #102544;
+            background: #f3f6fa;
+        }
+
+        &:focus-visible {
+            outline: 3px solid rgba(255, 140, 36, 0.35);
+            outline-offset: 3px;
+        }
+    }
+
+    .nav-active {
+        color: #ffffff;
+        background: #102544;
+
+        &:hover {
+            color: #ffffff;
+            background: #1d3b66;
+        }
+    }
+}
+
+/* ========================= */
+/* ACTIONS */
+/* ========================= */
+
+.store-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.store-action {
+    position: relative;
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 12px;
+    background: #f3f6fa;
+    color: #102544;
+
+    cursor: pointer;
+    text-decoration: none;
+
+    transition: all 0.2s ease;
+
+    &:hover {
+        background: #e8edf5;
+        color: #ed6b26;
+        transform: translateY(-2px);
+    }
+
+    &:focus-visible {
+        outline: 3px solid rgba(255, 140, 36, 0.35);
+        outline-offset: 3px;
+    }
+}
+
+/* ========================= */
+/* TABLET & MOBILE */
+/* ========================= */
+
+@media (max-width: 850px) {
+    .store-header__inner {
+        width: calc(100% - 32px);
+        min-height: auto;
+
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+
+        padding: 16px 0;
+    }
+
+    .store-brand {
+        margin-right: auto;
+    }
+
+    .navigation {
+        order: 3;
+        width: 100%;
+
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+/* ========================= */
+/* SMALL MOBILE */
+/* ========================= */
+
+@media (max-width: 420px) {
+    .store-header__inner {
+        gap: 12px;
+    }
+
+    .store-brand {
+        font-size: 1.05rem;
+    }
+
+    .store-brand__mark {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+    }
+
+    .navigation {
+        gap: 3px;
+
+        a {
+            padding: 9px 10px;
+            font-size: 0.78rem;
+        }
+    }
+}
+//boutons flex et caroussl
+.store-action.active-view {
+    background-color: #102544;
+    color: #ffffff;
+    border-color: #102544;
+}
+
+//badge quantité panier
+.store-action__badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: #ed6b26;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 18px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(237, 107, 38, 0.35);
+}

@@ -1,0 +1,247 @@
+
+/* ========================= */
+/* PRODUCT DETAILS */
+/* ========================= */
+
+.product-details {
+    min-height: 100vh;
+    background: #f3f6fb;
+    padding: 40px 4%;
+}
+
+/* ========================= */
+/* BACK TO PRODUCTS */
+/* ========================= */
+
+.product-details__back {
+    background: none;
+    border: none;
+
+    color: #102544;
+    font-size: 1rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    margin-bottom: 30px;
+
+    &:hover {
+        color: #ed6b26;
+    }
+}
+
+/* ========================= */
+/* PRODUCT CONTENT */
+/* ========================= */
+
+.product-details__content {
+    width: 100%;
+    max-width: 1450px;
+    min-height: 650px;
+    margin: 0 auto;
+
+    background: #ffffff;
+    border: 1px solid #e1e7ef;
+    border-radius: 18px;
+    padding: 55px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+
+    box-shadow: 0 5px 20px rgba(16, 37, 68, 0.06);
+}
+
+/* ========================= */
+/* PRODUCT IMAGE */
+/* ========================= */
+
+.product-details__content img {
+    width: 100%;
+    max-width: 400px;
+    height: 350px;
+
+    object-fit: contain;
+}
+
+/* ========================= */
+/* PRODUCT TITLE */
+/* ========================= */
+
+.product-details__content h1 {
+    width: 100%;
+    text-align: center;
+
+    font-size: 1.8rem;
+    line-height: 1.5;
+    color: #102544;
+
+    margin: 0;
+}
+
+/* ========================= */
+/* PRODUCT PRICE */
+/* ========================= */
+
+.product-details__content p:nth-of-type(1) {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #ed6b26;
+
+    margin: 0;
+}
+
+/* ========================= */
+/* PRODUCT RATING */
+/* ========================= */
+
+.product-details__rating {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.product-details__stars {
+    color: #ed6b26;
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+}
+
+.product-details__rating-info {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+/* ========================= */
+/* PRODUCT DESCRIPTION */
+/* ========================= */
+
+.product-details__content p:nth-of-type(2) {
+    max-width: 900px;
+
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #64748b;
+
+    text-align: center;
+    margin: 0;
+}
+
+/* ========================= */
+/* QUANTITY */
+/* ========================= */
+
+.product-details__quantity {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin: 10px 0;
+}
+
+.product-details__quantity button {
+    width: 40px;
+    height: 40px;
+
+    background: #f3f6fb;
+    color: #102544;
+
+    border: 1px solid #e1e7ef;
+    border-radius: 6px;
+
+    font-size: 1.2rem;
+    cursor: pointer;
+
+    &:hover {
+        background: #ed6b26;
+        color: white;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+.product-details__quantity span {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #102544;
+}
+
+/* ========================= */
+/* ADD TO CART BUTTON */
+/* ========================= */
+
+.product-details__button {
+    width: 100%;
+    max-width: 450px;
+    padding: 15px;
+
+    background: #102544;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 1rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    &:hover {
+        background: #ed6b26;
+    }
+}
+
+/* ========================= */
+/* RESPONSIVE */
+/* ========================= */
+
+@media (max-width: 900px) {
+    .product-details__content {
+        padding: 35px;
+        min-height: auto;
+    }
+
+    .product-details__content img {
+        height: 300px;
+    }
+
+    .product-details__content h1 {
+        font-size: 1.5rem;
+    }
+}
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+
+@media (max-width: 600px) {
+    .product-details {
+        padding: 25px 15px;
+    }
+
+    .product-details__content {
+        padding: 25px 20px;
+        gap: 20px;
+    }
+
+    .product-details__content img {
+        height: 250px;
+    }
+
+    .product-details__content h1 {
+        font-size: 1.3rem;
+    }
+
+    .product-details__content p:nth-of-type(1) {
+        font-size: 1.6rem;
+    }
+
+    .product-details__button {
+        max-width: 100%;
+    }
+}

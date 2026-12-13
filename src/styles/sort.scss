@@ -1,0 +1,69 @@
+
+/* ========================= */
+/* SORT PAGE */
+/* ========================= */
+
+.sort {
+    min-height: 100vh;
+    width: 100%;
+    background: #f3f6fb;
+    padding-bottom: 40px;
+}
+
+/* ========================= */
+/* SORT FILTER */
+/* ========================= */
+
+.sort-filter {
+    width: min(500px, 92%);
+    margin: 35px auto 0;
+
+    h2 {
+        margin: 0 0 15px;
+        color: #102544;
+        font-size: 1.2rem;
+        font-weight: 700;
+    }
+
+    select {
+        width: 100%;
+        padding: 14px 18px;
+
+        background: #ffffff;
+        border: 1px solid #dce3ed;
+        border-radius: 10px;
+
+        color: #102544;
+        font-size: 0.95rem;
+        font-weight: 500;
+
+        cursor: pointer;
+        outline: none;
+
+        box-shadow: 0 2px 8px rgba(16, 37, 68, 0.05);
+        transition: all 0.2s ease;
+
+        &:hover {
+            border-color: #ed6b26;
+        }
+
+        &:focus {
+            border-color: #ed6b26;
+            box-shadow: 0 0 0 3px rgba(237, 107, 38, 0.12);
+        }
+    }
+}
+
+/* ========================= */
+/* RESPONSIVE */
+/* ========================= */
+
+@media (max-width: 480px) {
+    .sort-filter {
+        margin-top: 25px;
+
+        h2 {
+            font-size: 1.05rem;
+        }
+    }
+}
