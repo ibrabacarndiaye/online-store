@@ -1,70 +1,137 @@
-# Getting Started with Create React App
+# Online Store
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Application e-commerce front-end développée avec **React** : authentification, catalogue de produits, recherche, filtres, tri et panier persistant.
 
-## Available Scripts
+> Projet réalisé dans le cadre de ma recherche de stage. Il met en pratique une architecture React moderne, l'authentification Firebase, la consommation d'API et la gestion d'état avec les hooks.
 
-In the project directory, you can run:
+## Démo locale
 
-### `npm start`
+L'application se lance en local avec son API panier (`json-server`). Voir la section **Installation** ci-dessous.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Fonctionnalités
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- Inscription / connexion / déconnexion via **Firebase Authentication**
+- Routes protégées (`PrivateRoute`) : seules les pages authentifiées sont accessibles
+- Catalogue de produits (API [Fake Store API](https://fakestoreapi.com))
+- Recherche par nom de produit
+- Filtrage par catégorie
+- Tri par prix (croissant / décroissant)
+- Vue des produits en grille ou en carrousel
+- Fiche produit détaillée (note, description, quantité)
+- Panier persistant par utilisateur : ajout, mise à jour de la quantité, suppression
+- Calcul automatique du total
+- Interface responsive avec **SCSS**
 
-### `npm test`
+## Stack technique
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Catégorie | Technologies |
+|-----------|--------------|
+| Front-end | React 18, React Router 5, Bootstrap |
+| Style | SCSS / Sass, icônes Lucide |
+| Authentification | Firebase Auth |
+| Requêtes HTTP | Axios |
+| Back-end de démo | json-server |
+| Outillage | Create React App, ESLint |
 
-### `npm run build`
+## Architecture
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```
+src/
+├── components/     # Composants réutilisables (Navigation, ProductCard, PrivateRoute...)
+├── pages/          # Pages de l'application (Login, Register, AllProducts, Cart...)
+├── database/       # Base de données de démonstration (json-server)
+├── styles/         # Feuilles de style SCSS
+├── api.js          # Instance Axios centralisée
+├── firebaseConfig.js
+├── App.js          # Définition des routes
+└── index.js        # Point d'entrée
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Installation
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 1. Cloner le projet
 
-### `npm run eject`
+```bash
+git clone <votre-repo-url>
+cd store
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### 2. Installer les dépendances
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npm install
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### 3. (Optionnel) Configurer vos propres identifiants Firebase
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Le projet inclut une configuration Firebase de démonstration : il fonctionne donc **sans configuration supplémentaire**. Pour utiliser votre propre projet Firebase, copiez `.env.example` en `.env` et renseignez vos identifiants (ils surchargent la configuration par défaut) :
 
-## Learn More
+```bash
+cp .env.example .env
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```env
+REACT_APP_FIREBASE_API_KEY=...
+REACT_APP_FIREBASE_AUTH_DOMAIN=...
+REACT_APP_FIREBASE_PROJECT_ID=...
+REACT_APP_FIREBASE_STORAGE_BUCKET=...
+REACT_APP_FIREBASE_MESSAGING_SENDER_ID=...
+REACT_APP_FIREBASE_APP_ID=...
+REACT_APP_API_URL=http://localhost:3001
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### 4. Lancer le backend de démonstration (panier)
 
-### Code Splitting
+```bash
+npm run server
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### 5. Lancer l'application
 
-### Analyzing the Bundle Size
+```bash
+npm start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+L'application est disponible sur [http://localhost:3000](http://localhost:3000).
 
-### Making a Progressive Web App
+## Scripts disponibles
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+| Commande | Description |
+|----------|-------------|
+| `npm start` | Lance l'application en mode développement |
+| `npm run server` | Lance l'API panier (json-server sur le port 3001) |
+| `npm run build` | Génère la version de production |
+| `npm test` | Lance les tests |
+| `npm run eject` | Éjecte la configuration CRA (irréversible) |
 
-### Advanced Configuration
+## Notes techniques
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+- **`json-server` est un back-end de démonstration** : il tourne en local sur le port 3001 et sert à simuler l'API du panier.
+- La configuration Firebase par défaut est incluse dans `src/firebaseConfig.js` (projet de démonstration) pour que le repo soit exécutable après un simple `clone` + `npm install`. Elle peut être surchargée via `.env`. La clé API web Firebase n'est pas un secret, mais il est recommandé de **restreindre la clé** dans la console Firebase (domaines autorisés, API).
+- Le fichier `src/database/db.json` sert uniquement au `json-server` local.
 
-### Deployment
+## Tests
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Les tests utilisent **Jest** et **React Testing Library** :
 
-### `npm run build` fails to minify
+```bash
+npm test
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Couverture actuelle :
+
+- rendu du formulaire de connexion, appel à Firebase et gestion des erreurs (`Login`)
+- protection des routes avec/sans utilisateur (`PrivateRoute`)
+- affichage d'un produit et navigation vers sa page détail (`ProductCard`)
+- chargement des produits et filtrage par recherche (`AllProducts`)
+
+## Pistes d'amélioration
+
+- Migrer le panier vers Firestore (persistance réelle)
+- Étendre la couverture de tests (panier, catégories, tri)
+- Mettre en place le paiement (Stripe)
+- Ajouter un back-office d'administration
+
+## Auteur
+
+**Ibrahima Ndiaye** — projet de portfolio pour candidature en stage.
