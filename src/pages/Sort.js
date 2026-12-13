@@ -12,7 +12,7 @@ const Sort = () => {
     useEffect(() => {
         axios.get("https://fakestoreapi.com/products")
             .then((res) => setProducts(res.data))
-            .catch(() => setError("Impossible de charger les produits."))
+            .catch(() => setError("Unable to load products."))
             .finally(() => setLoading(false));
     }, []);
 
@@ -30,19 +30,19 @@ const Sort = () => {
         <div className="sort">
             <Navigation />
             <div className="sort-filter">
-                <h2>Trier les produits</h2>
+                <h2>Sort products</h2>
                 <select
                     value={sortOption}
                     onChange={(e) => setSortOption(e.target.value)}
                 >
-                    <option value="">Par défaut</option>
-                    <option value="price-asc">Prix : croissant</option>
-                    <option value="price-desc">Prix : décroissant</option>
+                    <option value="">Default</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
                 </select>
             </div>
             {error && <p className="state-message" role="alert">{error}</p>}
             {loading ? (
-                <p className="state-message">Chargement des produits...</p>
+                <p className="state-message">Loading products...</p>
             ) : (
                 <ProductList products={sortedProducts} />
             )}

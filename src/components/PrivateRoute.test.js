@@ -7,14 +7,14 @@ import { onAuthStateChanged } from "firebase/auth";
 jest.mock("../firebaseConfig", () => ({ auth: {} }));
 jest.mock("firebase/auth", () => ({ onAuthStateChanged: jest.fn() }));
 
-const ContenuPrive = () => <div>Contenu privé</div>;
+const ContenuPrive = () => <div>Private content</div>;
 
 const afficherRouteProtegee = () =>
   render(
     <MemoryRouter initialEntries={["/prive"]}>
       <Switch>
         <PrivateRoute path="/prive" component={ContenuPrive} />
-        <Route path="/" render={() => <div>Page de connexion</div>} />
+        <Route path="/" render={() => <div>Login page</div>} />
       </Switch>
     </MemoryRouter>
   );
@@ -30,8 +30,8 @@ describe("PrivateRoute", () => {
 
     afficherRouteProtegee();
 
-    expect(await screen.findByText("Page de connexion")).toBeInTheDocument();
-    expect(screen.queryByText("Contenu privé")).not.toBeInTheDocument();
+    expect(await screen.findByText("Login page")).toBeInTheDocument();
+    expect(screen.queryByText("Private content")).not.toBeInTheDocument();
   });
 
   it("affiche le contenu avec un utilisateur connecté", async () => {
@@ -42,6 +42,6 @@ describe("PrivateRoute", () => {
 
     afficherRouteProtegee();
 
-    expect(await screen.findByText("Contenu privé")).toBeInTheDocument();
+    expect(await screen.findByText("Private content")).toBeInTheDocument();
   });
 });

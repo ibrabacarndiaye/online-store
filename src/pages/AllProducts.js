@@ -13,7 +13,7 @@ const AllProducts = () => {
     useEffect(() => {
         axios.get("https://fakestoreapi.com/products")
             .then((res) => setProducts(res.data))
-            .catch(() => setError("Impossible de charger les produits."))
+            .catch(() => setError("Unable to load products."))
             .finally(() => setLoading(false));
     }, []);
 
@@ -27,14 +27,14 @@ const AllProducts = () => {
             <div className="search-bar">
                 <input
                     type="text"
-                    placeholder="Rechercher un produit..."
+                    placeholder="Search for a product..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                 />
             </div>
             {error && <p className="state-message" role="alert">{error}</p>}
             {loading ? (
-                <p className="state-message">Chargement des produits...</p>
+                <p className="state-message">Loading products...</p>
             ) : (
                 <ProductList products={produitsFiltres} viewMode={viewMode} />
             )}

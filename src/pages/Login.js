@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import { useHistory } from 'react-router-dom';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '../firebaseConfig';
@@ -19,13 +19,13 @@ const Login = () => {
         } catch (error) {
             const code = error?.code;
             if (['auth/invalid-credential', 'auth/wrong-password', 'auth/user-not-found'].includes(code)) {
-                setErrorMessage('Adresse e-mail ou mot de passe incorrect.');
+                setErrorMessage('Incorrect email or password.');
             } else if (code === 'auth/invalid-email') {
-                setErrorMessage('Adresse e-mail invalide.');
+                setErrorMessage('Invalid email address.');
             } else if (code === 'auth/too-many-requests') {
-                setErrorMessage('Trop de tentatives. Réessayez plus tard.');
+                setErrorMessage('Too many attempts. Please try again later.');
             } else {
-                setErrorMessage('Impossible de se connecter. Vérifiez votre connexion.');
+                setErrorMessage('Unable to sign in. Check your connection.');
             }
         }
     };
@@ -33,40 +33,40 @@ const Login = () => {
     return (
         <main className="login-page">
             <Logo />
-            <section className="login-card">                
+            <section className="login-card">
                 <span className="login-eyebrow">ONLINE STORE</span>
-                <h1 className="login-title">Content de vous revoir</h1>
-                <p className="login-description">Connectez-vous pour découvrir la boutique.</p>
+                <h1 className="login-title">Welcome back</h1>
+                <p className="login-description">Sign in to explore the store.</p>
                 <form className="login-form" onSubmit={handleSubmit}>
                     {errorMessage && <p className="login-error" role="alert">{errorMessage}</p>}
-                    <label className="login-label" htmlFor="login-email">Adresse e-mail</label>
+                    <label className="login-label" htmlFor="login-email">Email address</label>
                     <input
                         className="login-input"
                         id="login-email"
                         type="email"
-                        placeholder="vous@exemple.com"
+                        placeholder="you@example.com"
                         autoComplete="email"
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                     />
-                    <label className="login-label" htmlFor="login-password">Mot de passe</label>
+                    <label className="login-label" htmlFor="login-password">Password</label>
                     <input
                         className="login-input"
                         id="login-password"
                         type="password"
-                        placeholder="Votre mot de passe"
+                        placeholder="Your password"
                         autoComplete="current-password"
                         required
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                     />
-                    <button className="login-submit" type="submit">Se connecter</button>
+                    <button className="login-submit" type="submit">Sign in</button>
                 </form>
                 <p className="login-footer">
-                    Pas encore de compte ?
+                    Don't have an account yet?
                     <button className="login-link" type="button" onClick={() => history.push('/register')}>
-                        Créer un compte
+                        Create an account
                     </button>
                 </p>
             </section>

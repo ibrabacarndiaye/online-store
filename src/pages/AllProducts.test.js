@@ -44,7 +44,7 @@ describe("AllProducts", () => {
     afficherAllProducts();
     await screen.findByText("T-Shirt");
 
-    fireEvent.change(screen.getByPlaceholderText(/rechercher un produit/i), {
+    fireEvent.change(screen.getByPlaceholderText(/search for a product/i), {
       target: { value: "casque" },
     });
 

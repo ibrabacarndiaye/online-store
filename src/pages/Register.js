@@ -1,5 +1,5 @@
-import React, {useState} from 'react';
-import {createUserWithEmailAndPassword} from 'firebase/auth';
+import React, { useState } from 'react';
+import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '../firebaseConfig';
 import { useHistory } from 'react-router-dom';
 import Logo from '../components/Logo';
@@ -19,13 +19,13 @@ const Register = () => {
         } catch (error) {
             const code = error?.code;
             if (code === 'auth/email-already-in-use') {
-                setErrorMessage('Cette adresse e-mail est déjà utilisée.');
+                setErrorMessage('This email address is already in use.');
             } else if (code === 'auth/invalid-email') {
-                setErrorMessage('Adresse e-mail invalide.');
+                setErrorMessage('Invalid email address.');
             } else if (code === 'auth/weak-password') {
-                setErrorMessage('Le mot de passe doit contenir au moins 6 caractères.');
+                setErrorMessage('Password must be at least 6 characters long.');
             } else {
-                setErrorMessage('Impossible de créer le compte. Vérifiez votre connexion.');
+                setErrorMessage('Unable to create the account. Check your connection.');
             }
         }
     };
@@ -33,40 +33,40 @@ const Register = () => {
     return (
         <main className="register-page">
             <Logo />
-            <section className="register-card">                
+            <section className="register-card">
                 <span className="register-eyebrow">ONLINE STORE</span>
-                <h1 className="register-title">Créer un compte</h1>
-                <p className="register-description">Créer un compte pour accéder à votre espace client et profiter de nos services.</p>
+                <h1 className="register-title">Create an account</h1>
+                <p className="register-description">Create an account to access your customer area and enjoy our services.</p>
                 <form className="register-form" onSubmit={handleSubmit}>
                     {errorMessage && <p className="register-error" role="alert">{errorMessage}</p>}
-                    <label className="register-label" htmlFor="register-email">Adresse e-mail</label>
+                    <label className="register-label" htmlFor="register-email">Email address</label>
                     <input
                         className="register-input"
                         id="register-email"
                         type="email"
-                        placeholder="vous@exemple.com"
+                        placeholder="you@example.com"
                         autoComplete="email"
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                     />
-                    <label className="register-label" htmlFor="register-password">Mot de passe</label>
+                    <label className="register-label" htmlFor="register-password">Password</label>
                     <input
                         className="register-input"
                         id="register-password"
                         type="password"
-                        placeholder="Choisissez un mot de passe"
+                        placeholder="Choose a password"
                         autoComplete="new-password"
                         required
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                     />
-                    <button className="register-submit" type="submit">Créer mon compte</button>
+                    <button className="register-submit" type="submit">Create my account</button>
                 </form>
                 <p className="register-footer">
-                    Déjà inscrit ?
+                    Already registered?
                     <button className="register-link" type="button" onClick={() => history.push('/')}>
-                        Se connecter
+                        Sign in
                     </button>
                 </p>
             </section>

@@ -9,7 +9,7 @@ const ProductCard = ({ product }) => {
             <p className="product-card__description">{product.description}</p>
             <p>{product.price} $</p>
             <button className="product-card__button" onClick={() => history.push(`/products/${product.id}`)}>
-                Voir le produit
+                View product
             </button>
         </div>
     )

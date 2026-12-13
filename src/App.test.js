@@ -3,5 +3,5 @@ import App from './App';
 
 test('renders the login page', () => {
   render(<App />);
-  expect(screen.getByRole('heading', { name: /content de vous revoir/i })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /welcome back/i })).toBeInTheDocument();
 });

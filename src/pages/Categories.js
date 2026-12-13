@@ -19,7 +19,7 @@ const Categories = () => {
                 setCategories(categoriesRes.data);
                 setProducts(productsRes.data);
             })
-            .catch(() => setError("Impossible de charger les données."))
+            .catch(() => setError("Unable to load data."))
             .finally(() => setLoading(false));
     }, []);
 
@@ -31,12 +31,12 @@ const Categories = () => {
         <div className="categories">
             <Navigation />
             <div className="category-filter">
-                <h2>Filtrer par catégorie</h2>
+                <h2>Filter by category</h2>
                 <select
                     value={selectedCategory}
                     onChange={(e) => setSelectedCategory(e.target.value)}
                 >
-                    <option value="">Toutes les catégories</option>
+                    <option value="">All categories</option>
                     {categories.map((category) => (
                         <option key={category} value={category}>
                             {category}
@@ -46,7 +46,7 @@ const Categories = () => {
             </div>
             {error && <p className="state-message" role="alert">{error}</p>}
             {loading ? (
-                <p className="state-message">Chargement des produits...</p>
+                <p className="state-message">Loading products...</p>
             ) : (
                 <ProductList products={produitsFiltres} />
             )}

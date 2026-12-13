@@ -17,7 +17,7 @@ const Cart = () => {
         }
         api.get(`/cart?emailUser=${user.email}`)
             .then((response) => setCartItems(response.data))
-            .catch(() => setErrorMessage("Impossible de charger votre panier."))
+            .catch(() => setErrorMessage("Unable to load your cart."))
             .finally(() => setLoading(false));
     }, []);
 
@@ -33,7 +33,7 @@ const Cart = () => {
                 setCartItems((items) => items.filter((item) => item.id !== itemId));
                 notifierMiseAJourPanier();
             })
-            .catch(() => setErrorMessage("Impossible de supprimer ce produit."));
+            .catch(() => setErrorMessage("Unable to remove this product."));
     };
 
     const modifierQuantite = (itemId, newQuantity) => {
@@ -47,7 +47,7 @@ const Cart = () => {
                 );
                 notifierMiseAJourPanier();
             })
-            .catch(() => setErrorMessage("Impossible de mettre à jour la quantité."));
+            .catch(() => setErrorMessage("Unable to update the quantity."));
     };
 
     const confirmerCommande = () => {
@@ -61,7 +61,7 @@ const Cart = () => {
             })
             .catch(() => {
                 setCheckoutState("error");
-                setErrorMessage("La commande n'a pas pu être finalisée. Réessayez.");
+                setErrorMessage("Your order could not be completed. Please try again.");
             });
     };
 
@@ -69,7 +69,7 @@ const Cart = () => {
         return (
             <div>
                 <Navigation />
-                <p className="state-message">Chargement de votre panier...</p>
+                <p className="state-message">Loading your cart...</p>
             </div>
         );
     }
@@ -81,16 +81,16 @@ const Cart = () => {
         <div>
             <Navigation />
             <div className="cart">
-                <h1>Mon panier</h1>
+                <h1>My cart</h1>
                 {cartItems.length > 0 && (
                     <p className="cart-subtitle">
-                        Vous avez {cartItems.length} article(s) dans votre panier.
+                        You have {cartItems.length} item(s) in your cart.
                     </p>
                 )}
 
                 {checkoutState === "success" && (
                     <div className="cart-success" role="status">
-                        Commande confirmée, merci pour votre achat !
+                        Order confirmed, thank you for your purchase!
                     </div>
                 )}
 
@@ -101,7 +101,7 @@ const Cart = () => {
                 )}
 
                 {cartItems.length === 0 ? (
-                    checkoutState !== "success" && <p>Votre panier est vide.</p>
+                    checkoutState !== "success" && <p>Your cart is empty.</p>
                 ) : (
                     <div className="cart-layout">
                         <div className="cart-items-container">
@@ -127,7 +127,7 @@ const Cart = () => {
                                             className="cart-item-remove"
                                             onClick={() => supprimerDuPanier(item.id)}
                                         >
-                                            Retirer du panier
+                                            Remove from cart
                                         </button>
                                     </div>
                                 ))}
@@ -135,14 +135,14 @@ const Cart = () => {
                         </div>
 
                         <div className="cart-summary">
-                            <h2>Récapitulatif de la commande</h2>
+                            <h2>Order summary</h2>
                             <div className="cart-summary-row">
-                                <span>Sous-total</span>
+                                <span>Subtotal</span>
                                 <span>{total.toFixed(2)} $</span>
                             </div>
                             <div className="cart-summary-row">
-                                <span>Livraison</span>
-                                <span className="cart-summary-free">Gratuite</span>
+                                <span>Shipping</span>
+                                <span className="cart-summary-free">Free</span>
                             </div>
                             <div className="cart-summary-total">
                                 <span>Total</span>
@@ -152,7 +152,7 @@ const Cart = () => {
                             {enConfirmation ? (
                                 <div className="cart-checkout">
                                     <p className="cart-checkout__question">
-                                        Confirmer la commande ?
+                                        Confirm your order?
                                     </p>
                                     <div className="cart-checkout__actions">
                                         <button
@@ -161,15 +161,15 @@ const Cart = () => {
                                             disabled={checkoutState === "processing"}
                                         >
                                             {checkoutState === "processing"
-                                                ? "Traitement..."
-                                                : "Confirmer"}
+                                                ? "Processing..."
+                                                : "Confirm"}
                                         </button>
                                         <button
                                             className="cart-summary-cancel"
                                             onClick={() => setCheckoutState("idle")}
                                             disabled={checkoutState === "processing"}
                                         >
-                                            Annuler
+                                            Cancel
                                         </button>
                                     </div>
                                 </div>
@@ -178,7 +178,7 @@ const Cart = () => {
                                     className="cart-summary-checkout"
                                     onClick={() => setCheckoutState("confirm")}
                                 >
-                                    Passer à la caisse
+                                    Proceed to checkout
                                 </button>
                             )}
                         </div>

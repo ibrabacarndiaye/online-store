@@ -16,7 +16,7 @@ const ProductDetails = () => {
     const ajouterAuPanier = () => {
         const user = auth.currentUser;
         if (!user) {
-            setCartMessage("Veuillez vous connecter pour ajouter un produit.");
+            setCartMessage("Please sign in to add a product.");
             return;
         }
         setCartMessage("");
@@ -26,7 +26,7 @@ const ProductDetails = () => {
                 if (produitExistant) {
                     return api.patch(`/cart/${produitExistant.id}`, {
                         quantity: produitExistant.quantity + quantity,
-                    }).then(() => setCartMessage("Produit ajouté au panier."));
+                    }).then(() => setCartMessage("Product added to cart."));
                 }
                 return api.post("/cart", {
                     productId: product.id,
@@ -35,21 +35,21 @@ const ProductDetails = () => {
                     price: product.price,
                     image: product.image,
                     quantity,
-                }).then(() => setCartMessage("Produit ajouté au panier."));
+                }).then(() => setCartMessage("Product added to cart."));
             })
             .then(() => window.dispatchEvent(new Event("cart-updated")))
-            .catch(() => setCartMessage("Impossible d'ajouter le produit au panier."));
+            .catch(() => setCartMessage("Unable to add the product to cart."));
     };
 
     useEffect(() => {
         axios.get(`https://fakestoreapi.com/products/${id}`)
             .then((res) => setProduct(res.data))
-            .catch(() => setError("Impossible de charger ce produit."))
+            .catch(() => setError("Unable to load this product."))
             .finally(() => setLoading(false));
     }, [id]);
 
     if (loading) {
-        return <p className="state-message">Chargement du produit...</p>;
+        return <p className="state-message">Loading product...</p>;
     }
 
     if (error) {
@@ -61,12 +61,12 @@ const ProductDetails = () => {
             {product && (
                 <>
                     <button className="product-details__back" onClick={() => history.goBack()}>
-                        ← Retour aux produits
+                        ← Back to products
                     </button>
                     <div className="product-details__content">
                         <img src={product.image} alt={product.title} />
                         <h1>{product.title}</h1>
-                        <p><strong>Catégorie :</strong> {product.category}</p>
+                        <p><strong>Category:</strong> {product.category}</p>
                         <p>{product.price} $</p>
                         <div className="product-details__rating">
                             <span className="product-details__star">
@@ -74,7 +74,7 @@ const ProductDetails = () => {
                                 {"☆".repeat(5 - Math.round(product.rating.rate))}
                             </span>
                             <span className="product-details__review-info">
-                                {product.rating.rate} / 5 ({product.rating.count} avis)
+                                {product.rating.rate} / 5 ({product.rating.count} reviews)
                             </span>
                         </div>
                         <h2>Description</h2>
@@ -89,7 +89,7 @@ const ProductDetails = () => {
                             </button>
                         </div>
                         <button className="product-details__button" onClick={ajouterAuPanier}>
-                            Ajouter au panier
+                            Add to cart
                         </button>
                         {cartMessage && <p role="status">{cartMessage}</p>}
                     </div>

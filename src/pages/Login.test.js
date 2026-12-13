@@ -8,13 +8,13 @@ jest.mock("../firebaseConfig", () => ({ auth: {} }));
 jest.mock("firebase/auth", () => ({ signInWithEmailAndPassword: jest.fn() }));
 
 const remplirFormulaire = (email, password) => {
-  fireEvent.change(screen.getByLabelText(/adresse e-mail/i), {
+  fireEvent.change(screen.getByLabelText(/email address/i), {
     target: { value: email },
   });
-  fireEvent.change(screen.getByLabelText(/mot de passe/i), {
+  fireEvent.change(screen.getByLabelText(/password/i), {
     target: { value: password },
   });
-  fireEvent.click(screen.getByRole("button", { name: /se connecter/i }));
+  fireEvent.click(screen.getByRole("button", { name: /sign in/i }));
 };
 
 const afficherLogin = () =>
@@ -30,10 +30,10 @@ describe("Login", () => {
   it("affiche le formulaire de connexion", () => {
     afficherLogin();
     expect(
-      screen.getByRole("heading", { name: /content de vous revoir/i })
+      screen.getByRole("heading", { name: /welcome back/i })
     ).toBeInTheDocument();
-    expect(screen.getByLabelText(/adresse e-mail/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/mot de passe/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/email address/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/password/i)).toBeInTheDocument();
   });
 
   it("appelle Firebase avec les identifiants saisis", async () => {

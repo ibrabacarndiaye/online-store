@@ -31,14 +31,14 @@ describe("ProductCard", () => {
           <Route exact path="/" render={() => <ProductCard product={product} />} />
           <Route
             path="/products/7"
-            render={() => <div>Détail du produit</div>}
+            render={() => <div>Product detail</div>}
           />
         </Switch>
       </MemoryRouter>
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /voir le produit/i }));
+    fireEvent.click(screen.getByRole("button", { name: /view product/i }));
 
-    expect(screen.getByText("Détail du produit")).toBeInTheDocument();
+    expect(screen.getByText("Product detail")).toBeInTheDocument();
   });
 });

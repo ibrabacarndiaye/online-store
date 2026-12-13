@@ -39,7 +39,7 @@ const Navigation = ({ onLogOut, onViewChange, activeView, showViewControls = fal
                 history.push("/");
             })
             .catch(() => {
-                window.alert("Erreur lors de la déconnexion.");
+                window.alert("Error signing out.");
             });
     };
 
@@ -51,13 +51,13 @@ const Navigation = ({ onLogOut, onViewChange, activeView, showViewControls = fal
                 </NavLink>
                 <nav className="navigation">
                     <NavLink exact to="/allProducts" activeClassName="nav-active">
-                        Produits
+                        Products
                     </NavLink>
                     <NavLink exact to="/sort" activeClassName="nav-active">
-                        Trier
+                        Sort
                     </NavLink>
                     <NavLink exact to="/categories" activeClassName="nav-active">
-                        Catégories
+                        Categories
                     </NavLink>
                 </nav>
 
@@ -66,7 +66,7 @@ const Navigation = ({ onLogOut, onViewChange, activeView, showViewControls = fal
                         exact
                         to="/cart"
                         className="store-action store-action--cart"
-                        title="Panier"
+                        title="Cart"
                     >
                         <ShoppingCart size={21} />
                         {cartCount > 0 && (
@@ -80,7 +80,7 @@ const Navigation = ({ onLogOut, onViewChange, activeView, showViewControls = fal
                                 type="button"
                                 className={`store-action store-action--flex ${activeView === "flex" ? "active-view" : ""}`}
                                 onClick={() => onViewChange && onViewChange("flex")}
-                                title="Vue grille"
+                                title="Grid view"
                             >
                                 <LayoutGrid size={21} />
                             </button>
@@ -89,7 +89,7 @@ const Navigation = ({ onLogOut, onViewChange, activeView, showViewControls = fal
                                 type="button"
                                 className={`store-action store-action--carousel ${activeView === "carousel" ? "active-view" : ""}`}
                                 onClick={() => onViewChange && onViewChange("carousel")}
-                                title="Vue carrousel"
+                                title="Carousel view"
                             >
                                 <GalleryHorizontal size={21} />
                             </button>
@@ -100,7 +100,7 @@ const Navigation = ({ onLogOut, onViewChange, activeView, showViewControls = fal
                         type="button"
                         className="store-action store-action--logout"
                         onClick={handleLogOut}
-                        title="Se déconnecter"
+                        title="Sign out"
                     >
                         <LogOut size={21} />
                     </button>
