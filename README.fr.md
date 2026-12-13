@@ -146,4 +146,4 @@ Distribué sous licence **MIT** — voir le fichier [LICENSE](LICENSE).
 
 ## Auteur
 
-**Ibrahima Ndiaye** — projet de portfolio pour candidature en stage.
+**Ibra Bacar Ndiaye** — projet de portfolio pour candidature en stage.

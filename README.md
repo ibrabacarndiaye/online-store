@@ -146,4 +146,4 @@ Distributed under the **MIT** license — see the [LICENSE](LICENSE) file.
 
 ## Author
 
-**Ibrahima Ndiaye** — portfolio project for an internship application.
+**Ibra Bacar Ndiaye** — portfolio project for an internship application.
